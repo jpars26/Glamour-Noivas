@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, MemoryRouter, Routes, Route, Navigate } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { SelectionProvider } from "./context/SelectionContext";
 import RouteEffects from "./components/RouteEffects";
@@ -29,12 +29,16 @@ export const AppRoutes = () => (
   </RouteEffects>
 );
 
+// Na prévia (npm run build:preview) a navegação fica em memória, porque o
+// site roda dentro de outra página e não pode trocar o endereço do navegador.
+const Router = import.meta.env.VITE_ROUTER === "memory" ? MemoryRouter : BrowserRouter;
+
 const App = () => (
   <HelmetProvider>
     <SelectionProvider>
-      <BrowserRouter>
+      <Router>
         <AppRoutes />
-      </BrowserRouter>
+      </Router>
     </SelectionProvider>
   </HelmetProvider>
 );
