@@ -1,8 +1,9 @@
 // Mesma lógica de filtros da Iara (cor / modelo / código na URL), com uma
-// dimensão a mais: TAMANHO — essencial para daminhas e pajens, que são
-// escolhidos pela idade da criança.
+// dimensão a mais: TAMANHO — essencial para daminhas e pajens (escolhidos
+// pela idade da criança) e para os ternos (numeração 44 a 56).
 
-const SIZE_ORDER = ["1", "2", "4", "6", "8", "10", "12", "14", "16", "PP", "P", "M", "G", "GG"];
+const SIZE_ORDER = ["1", "2", "4", "6", "8", "10", "12", "14", "16", "PP", "P", "M", "G", "GG",
+  "44", "46", "48", "50", "52", "54", "56"];
 
 const sortSizes = (sizes) =>
   sizes.sort((a, b) => {

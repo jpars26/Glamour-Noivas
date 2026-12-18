@@ -14,7 +14,7 @@ const MomentPicker = ({ title = "Qual é o seu momento?", headingLevel = "h2" })
       <Heading className="section-title mt-3">{title}</Heading>
       <SparkleDivider className="mt-5" />
 
-      <ul ref={listRef} className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+      <ul ref={listRef} className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
         {categories.map((category) => (
           <li key={category.slug}>
             <Link to={`/colecoes/${category.slug}`} className="group block focus-visible:outline-none">

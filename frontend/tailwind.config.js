@@ -20,6 +20,7 @@ export default {
         debutantes: "#C76B8A",
         daminhas: "#E3A6B4",
         pajens: "#3E5A7A",
+        ternos: "#45484F",
       },
       fontFamily: {
         display: ['"Cormorant Garamond"', "serif"],

@@ -7,7 +7,6 @@ import HomePage from "./pages/HomePage";
 const CollectionsPage = lazy(() => import("./pages/CollectionsPage"));
 const CategoryPage = lazy(() => import("./pages/CategoryPage"));
 const SelectionPage = lazy(() => import("./pages/SelectionPage"));
-const CortejoPage = lazy(() => import("./pages/CortejoPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 
@@ -20,7 +19,6 @@ export const AppRoutes = () => (
         <Route path="/colecoes" element={<CollectionsPage />} />
         <Route path="/colecoes/:categoria" element={<CategoryPage />} />
         <Route path="/minha-selecao" element={<SelectionPage />} />
-        <Route path="/cortejo" element={<CortejoPage />} />
         <Route path="/sobre" element={<AboutPage />} />
         <Route path="/contato" element={<ContactPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

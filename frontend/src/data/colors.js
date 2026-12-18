@@ -15,6 +15,7 @@ const COLOR_HEX = {
   "azul-claro": "#8FB8DE",
   "azul-marinho": "#1B2A4A",
   "cinza-claro": "#B0B0B0",
+  grafite: "#45484F",
   "verde-esmeralda": "#2E8B57",
 };
 

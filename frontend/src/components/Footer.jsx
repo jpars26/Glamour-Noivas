@@ -40,7 +40,6 @@ const Footer = () => {
             <h2 className="eyebrow text-champagne">A loja</h2>
             <ul className="mt-3 space-y-2">
               <li><Link to="/sobre" className="text-pearl/75 hover:text-champagne">Nossa história</Link></li>
-              <li><Link to="/cortejo" className="text-pearl/75 hover:text-champagne">Monte seu cortejo</Link></li>
               <li><Link to="/contato" className="text-pearl/75 hover:text-champagne">Agendar prova</Link></li>
             </ul>
           </div>

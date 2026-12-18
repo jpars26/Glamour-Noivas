@@ -8,7 +8,6 @@ import Logo from "./Logo";
 
 const NAV_LINKS = [
   { to: "/colecoes", label: "Coleções" },
-  { to: "/cortejo", label: "Monte seu Cortejo" },
   { to: "/sobre", label: "Sobre" },
   { to: "/contato", label: "Agendar" },
 ];
@@ -38,7 +37,7 @@ const Header = () => {
     >
       {/* Faixa de categorias — atalho direto para cada "momento" */}
       <div className="hidden bg-midnight text-pearl md:block">
-        <div className="mx-auto flex max-w-6xl items-center justify-center gap-8 px-6 py-1.5">
+        <div className="mx-auto flex max-w-6xl items-center justify-center gap-6 px-6 py-1.5">
           {categories.map((category) => (
             <Link
               key={category.slug}

@@ -12,7 +12,7 @@ const testimonials = [
     text: "O vestido 2 em 1 foi a melhor escolha: entrada de princesa e liberdade para dançar a noite toda.",
   },
   {
-    name: "Noiva do Cortejo",
+    name: "Noiva",
     category: "daminhas",
     text: "Vesti todas as daminhas e pajens aqui. Ficou tudo combinando e as crianças amaram!",
   },

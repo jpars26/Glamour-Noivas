@@ -10,7 +10,7 @@ import { Sparkle } from "./Sparkle";
 const ARCHES = [
   { label: "Noivas", gradient: "from-pearl to-noivas", className: "h-44 w-24 sm:h-80 sm:w-52 translate-y-8 sm:translate-y-10" },
   { label: "Debutantes", gradient: "from-blush to-debutantes", className: "h-52 w-28 sm:h-96 sm:w-60 z-10" },
-  { label: "Cortejo", gradient: "from-pearl to-daminhas", className: "h-40 w-24 sm:h-72 sm:w-48 translate-y-12 sm:translate-y-16" },
+  { label: "Daminhas", gradient: "from-pearl to-daminhas", className: "h-40 w-24 sm:h-72 sm:w-48 translate-y-12 sm:translate-y-16" },
 ];
 
 const SPARKLES = [
@@ -45,7 +45,7 @@ const Hero = ({ images = [] }) => {
             <span className="italic text-champagne-dark">à valsa dos 15</span>
           </h1>
           <p className="mx-auto mt-6 max-w-md text-base font-light text-midnight/75 md:mx-0">
-            Noivas, debutantes, madrinhas, daminhas e pajens. Vista todos os momentos do seu evento
+            Noivas, noivos, debutantes, madrinhas, daminhas e pajens. Vista todos os momentos do seu evento
             num só lugar — com prova, ajuste e aquele brilho que só a gente entrega.
           </p>
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row md:justify-start">

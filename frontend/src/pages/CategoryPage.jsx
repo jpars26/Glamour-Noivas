@@ -63,13 +63,6 @@ const CategoryPage = () => {
         sizeSuffix={isKids ? " anos" : ""}
       />
 
-      {isKids && (
-        <div className="mx-auto -mt-2 mb-8 max-w-6xl px-4 text-center sm:px-6">
-          <Link to="/cortejo" className="text-sm text-champagne-dark underline underline-offset-4 hover:text-midnight">
-            Vai vestir várias crianças? Monte o cortejo completo →
-          </Link>
-        </div>
-      )}
 
       <ProductGrid
         products={filters.filtered}

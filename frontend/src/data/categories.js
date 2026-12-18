@@ -30,6 +30,28 @@ const categories = [
     ],
   },
   {
+    slug: "ternos",
+    title: "Ternos",
+    shortLabel: "Terno",
+    moment: "O noivo",
+    tagline: "Elegância para o noivo e os padrinhos.",
+    description:
+      "Ternos, smokings e trajes com colete para o noivo, padrinhos, pais e formandos — aluguel com ajuste.",
+    tint: "bg-ternos",
+    itemNoun: ["terno", "ternos"],
+    whatsappMessage: "Olá! Gostaria de ver ternos para o casamento (noivo / padrinhos).",
+    faq: [
+      {
+        q: "Vocês vestem o noivo e os padrinhos juntos?",
+        a: "Sim! Montamos o grupo com a mesma linha de terno e combinamos gravatas e coletes com a paleta do casamento.",
+      },
+      {
+        q: "O terno é ajustado?",
+        a: "Sim. Barra, manga e cintura são ajustadas na prova para o terno cair perfeito.",
+      },
+    ],
+  },
+  {
     slug: "debutantes",
     title: "Debutantes",
     shortLabel: "Debutante",
@@ -72,7 +94,7 @@ const categories = [
     slug: "daminhas",
     title: "Daminhas",
     shortLabel: "Daminha",
-    moment: "O cortejo",
+    moment: "Infantil",
     tagline: "Pequenas no tamanho, gigantes no encanto.",
     description: "Vestidos de daminha e florista de 1 a 12 anos, combinando com a paleta do casamento.",
     tint: "bg-daminhas",
@@ -93,7 +115,7 @@ const categories = [
     slug: "pajens",
     title: "Pajens",
     shortLabel: "Pajem",
-    moment: "O cortejo",
+    moment: "Infantil",
     tagline: "Pequenos cavalheiros, grande entrada.",
     description: "Trajes de pajem de 1 a 12 anos: social completo, suspensório e gravata-borboleta.",
     tint: "bg-pajens",

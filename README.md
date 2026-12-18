@@ -1,6 +1,6 @@
 # Glamour Noivas ✨
 
-Site-vitrine da **Glamour Noivas**: noivas, debutantes, festa & madrinhas, **daminhas** e **pajens**.
+Site-vitrine da **Glamour Noivas**: noivas, **ternos**, debutantes, festa & madrinhas, **daminhas** e **pajens**.
 
 Mesma base técnica do site da Iara Noivas (React + Vite + Tailwind + GSAP + Firebase Hosting + Jest + GitHub Actions), mas com **identidade visual, rotas e recursos próprios**, para as duas lojas não parecerem o mesmo site.
 
@@ -28,13 +28,12 @@ Mesma base técnica do site da Iara Noivas (React + Vite + Tailwind + GSAP + Fir
 - Hero com **colagem de arcos** e brilhos piscando (a Iara abre com vídeo).
 
 **Estrutura e navegação**
-- Entrada por **momento**: "Qual é o seu momento?" (O sim · Os 15 anos · A celebração · O cortejo).
-- Faixa no topo com atalho para as 5 categorias.
-- Rotas em português: `/colecoes`, `/colecoes/daminhas`, `/cortejo`, `/minha-selecao`, `/sobre`, `/contato`.
+- Entrada por **momento**: "Qual é o seu momento?" (O sim · O noivo · Os 15 anos · A celebração · Infantil).
+- Faixa no topo com atalho para as 6 categorias.
+- Rotas em português: `/colecoes`, `/colecoes/daminhas`, `/minha-selecao`, `/sobre`, `/contato`.
 
 **Recursos exclusivos**
-- **Monte seu Cortejo** (`/cortejo`): a noiva cadastra cada daminha e pajem, escolhe o look e a idade e envia tudo num WhatsApp só. A lista fica salva no navegador.
-- **Filtro por idade** em daminhas/pajens ("4 anos", "6 anos"…), no lugar do tamanho P/M/G.
+- **Filtro por idade** em daminhas/pajens ("4 anos", "6 anos"…), no lugar do tamanho P/M/G. Ternos filtram pela numeração (44 a 56).
 - **Selo "2 em 1"** para vestidos de debutante com saia removível.
 - **Minha Seleção** agrupada por momento, com o botão "Agendar prova com estas peças".
 - **Agendamento de prova** com ocasião + data do evento (a Iara tem um contato genérico).
@@ -50,7 +49,7 @@ Mesma base técnica do site da Iara Noivas (React + Vite + Tailwind + GSAP + Fir
 ## Mais ideias para diferenciar (próximos passos)
 1. **Guia dos 15 anos**: página com a troca de looks (entrada, valsa, balada) e a lista do que reservar.
 2. **Paleta do casamento**: a noiva escolhe 2–3 cores e o site filtra madrinhas e daminhas que combinam.
-3. **Contagem regressiva** para a data do evento salva no cortejo/agendamento ("faltam 87 dias: hora da prova das crianças").
+3. **Contagem regressiva** para a data do evento salva no agendamento ("faltam 87 dias: hora da prova das crianças").
 4. **Pacotes** com preço fechado (ex.: noiva + 2 daminhas + 1 pajem).
 5. **Galeria "Glamour Real"** com fotos de clientes filtradas por momento.
 6. **Lookbook de debutante** em formato stories (vertical, deslizando).
@@ -86,7 +85,7 @@ frontend/src
 ├── context/       SelectionContext (Minha Seleção)
 ├── hooks/         useCatalogFilters, useReveal, useParallax
 ├── components/    Header, Footer, Hero, MomentPicker, ProductCard, FilterBar, ScheduleForm…
-├── pages/         Home, Coleções, Categoria, Cortejo, Minha Seleção, Sobre, Contato
+├── pages/         Home, Coleções, Categoria, Minha Seleção, Sobre, Contato
 ├── utils/         whatsapp.js, share.js, productFilters.js
 └── tests/
 ```
