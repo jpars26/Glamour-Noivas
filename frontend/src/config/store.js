@@ -4,7 +4,7 @@
 const store = {
   name: "Glamour Noivas",
   slogan: "Cada momento merece o seu brilho",
-  since: 2010, // CONFIRMAR: ano de fundação (aparece na página Sobre)
+  since: 2005, // ano de fundação (aparece na página Sobre)
   phoneDisplay: "(35) 3421-5345", // telefone fixo
   phoneNumber: "553534215345", // fixo, só dígitos (link tel:)
   whatsappNumber: "5535998849727", // DDI + DDD + número, só dígitos
