@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply overflow-x-hidden bg-pearl font-body text-midnight antialiased;
+  }
+  ::selection {
+    @apply bg-blush text-midnight;
+  }
+}
+
+@layer components {
+  /* Botões em pílula (a Iara usa botões retos — aqui é a assinatura "Glamour") */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-midnight px-7 py-3 text-xs font-medium uppercase tracking-[0.18em] text-pearl transition-all duration-300 hover:bg-champagne-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-pearl;
+  }
+  .btn-gold {
+    @apply btn-shine inline-flex items-center justify-center gap-2 rounded-full bg-champagne px-7 py-3 text-xs font-medium uppercase tracking-[0.18em] text-midnight transition-all duration-300 hover:bg-pearl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pearl;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-midnight/30 px-7 py-3 text-xs font-medium uppercase tracking-[0.18em] text-midnight transition-colors duration-300 hover:border-champagne hover:text-champagne-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne;
+  }
+  .eyebrow {
+    @apply text-[0.7rem] font-medium uppercase tracking-[0.3em] text-champagne-dark;
+  }
+  .section-title {
+    @apply font-display text-3xl font-medium leading-tight text-midnight sm:text-4xl;
+  }
+
+  /* Brilho que atravessa o botão (efeito "glamour") */
+  .btn-shine {
+    background-image: linear-gradient(
+      110deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.55) 50%,
+      transparent 65%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3.5s linear infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn-shine, .animate-twinkle { animation: none !important; }
+}

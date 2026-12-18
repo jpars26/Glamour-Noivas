@@ -1,0 +1,9 @@
+{
+  "short_name": "Glamour",
+  "name": "Glamour Noivas",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#1F2235",
+  "background_color": "#FAF6F1"
+}

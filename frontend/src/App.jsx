@@ -1,0 +1,42 @@
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
+import { SelectionProvider } from "./context/SelectionContext";
+import RouteEffects from "./components/RouteEffects";
+import HomePage from "./pages/HomePage";
+const CollectionsPage = lazy(() => import("./pages/CollectionsPage"));
+const CategoryPage = lazy(() => import("./pages/CategoryPage"));
+const SelectionPage = lazy(() => import("./pages/SelectionPage"));
+const CortejoPage = lazy(() => import("./pages/CortejoPage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
+
+// Rotas em português (a Iara usa /home, /collections, /about...).
+export const AppRoutes = () => (
+  <RouteEffects>
+    <Suspense fallback={<div className="min-h-screen bg-pearl" />}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/colecoes" element={<CollectionsPage />} />
+        <Route path="/colecoes/:categoria" element={<CategoryPage />} />
+        <Route path="/minha-selecao" element={<SelectionPage />} />
+        <Route path="/cortejo" element={<CortejoPage />} />
+        <Route path="/sobre" element={<AboutPage />} />
+        <Route path="/contato" element={<ContactPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Suspense>
+  </RouteEffects>
+);
+
+const App = () => (
+  <HelmetProvider>
+    <SelectionProvider>
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
+    </SelectionProvider>
+  </HelmetProvider>
+);
+
+export default App;
