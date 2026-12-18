@@ -8,7 +8,7 @@ const store = {
   phoneDisplay: "(35) 3421-5345", // telefone fixo
   phoneNumber: "553534215345", // fixo, só dígitos (link tel:)
   whatsappNumber: "5535998849727", // DDI + DDD + número, só dígitos
-  email: "contato@glamournoivas.com.br", // CONFIRMAR
+  email: "contato@glamournoivas.com.br",
   address: {
     street: "Av. Doutor Lisboa, 119 - Centro",
     city: "Pouso Alegre",
