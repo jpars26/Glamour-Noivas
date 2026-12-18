@@ -7,7 +7,7 @@
     "start": "vite",
     "dev": "vite",
     "build": "vite build",
-    "build:preview": "VITE_ROUTER=memory vite build --base ./ --outDir build-preview",
+    "build:preview": "VITE_ROUTER=memory vite build --mode preview --base ./ --outDir build-preview",
     "preview": "vite preview",
     "test": "jest --config=jest.config.cjs",
     "optimize-images": "node scripts/optimize-images.js"

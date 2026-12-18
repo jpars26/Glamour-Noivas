@@ -40,7 +40,7 @@ Mesma base técnica do site da Iara Noivas (React + Vite + Tailwind + GSAP + Fir
 - **FAQ por categoria** (cada momento com as suas dúvidas).
 
 **Melhorias técnicas em relação à Iara**
-- Credenciais do Firebase em variáveis de ambiente (na Iara ficam fixas no código).
+- Configuração do Firebase em `frontend/.env.production` (pública por natureza; quem protege o banco são as regras em `firestore.rules`). Os agendamentos aparecem no Console do Firebase > Firestore > `agendamentos`.
 - O Firebase só é baixado quando alguém envia o formulário, e as páginas são carregadas sob demanda (o site fica bem mais leve).
 - Os favoritos são **relidos** do navegador ao voltar ao site (na Iara eles eram salvos, mas não eram carregados de volta).
 - Regras do Firestore validam os campos do agendamento.
@@ -68,9 +68,9 @@ Sem `.env.local`, o formulário de agendamento abre direto o WhatsApp. Para salv
 
 ## Checklist para colocar no ar
 - [ ] Preencher `frontend/src/config/store.js` (WhatsApp, endereço, redes, ano de fundação) e o `index.html` (cidade e domínio no SEO).
-- [ ] Criar o projeto no Firebase (Firestore + Hosting) e ajustar `.firebaserc`.
-- [ ] Publicar as regras: `firebase deploy --only firestore:rules`.
-- [ ] Configurar os secrets/variáveis do GitHub (ver o topo de `.github/workflows/deploy.yml`).
+- [x] Criar o projeto no Firebase (`glamour-noivas`, Firestore em São Paulo) e o app web.
+- [x] Publicar as regras: `firebase deploy --only firestore:rules`.
+- [ ] GitHub: secret `FIREBASE_SERVICE_ACCOUNT` e variável `FIREBASE_PROJECT_ID` (ver o topo de `.github/workflows/deploy.yml`).
 - [ ] Trocar os produtos de exemplo em `frontend/src/data/catalog/*.js` pelos reais.
 - [ ] Fotos: colocar os originais em `frontend/src/assets/images/originais/<categoria>/`, rodar `npm run optimize-images` e importar o `.webp` no catálogo (`image: foto`).
 - [ ] Trocar os depoimentos de exemplo (`src/data/testimonials.js`) e o texto da página Sobre.
