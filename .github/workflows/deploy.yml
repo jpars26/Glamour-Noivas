@@ -2,17 +2,15 @@ name: Deploy no Firebase Hosting
 
 # Publica a cada push na main — igual à Iara Noivas.
 # Configure antes no GitHub (Settings > Secrets and variables > Actions):
-#   - Secret   FIREBASE_SERVICE_ACCOUNT (JSON da conta de serviço do Firebase)
-#   - Variable FIREBASE_PROJECT_ID      (glamour-noivas)
+#   - Secret FIREBASE_SERVICE_ACCOUNT (JSON da conta de serviço do Firebase)
 # A configuração web do Firebase vem de frontend/.env.production (não é segredo).
-# Enquanto FIREBASE_PROJECT_ID não existir, o deploy é pulado.
 on:
   push:
     branches: [main]
+  workflow_dispatch: # permite publicar manualmente pela aba Actions
 
 jobs:
   deploy:
-    if: ${{ vars.FIREBASE_PROJECT_ID != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,4 +30,4 @@ jobs:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           channelId: live
-          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
+          projectId: glamour-noivas

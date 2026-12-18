@@ -70,7 +70,7 @@ Sem `.env.local`, o formulário de agendamento abre direto o WhatsApp. Para salv
 - [ ] Preencher `frontend/src/config/store.js` (WhatsApp, endereço, redes, ano de fundação) e o `index.html` (cidade e domínio no SEO).
 - [x] Criar o projeto no Firebase (`glamour-noivas`, Firestore em São Paulo) e o app web.
 - [x] Publicar as regras: `firebase deploy --only firestore:rules`.
-- [ ] GitHub: secret `FIREBASE_SERVICE_ACCOUNT` e variável `FIREBASE_PROJECT_ID` (ver o topo de `.github/workflows/deploy.yml`).
+- [x] GitHub: secret `FIREBASE_SERVICE_ACCOUNT` (o deploy publica em https://glamour-noivas.web.app a cada push na `main`).
 - [ ] Trocar os produtos de exemplo em `frontend/src/data/catalog/*.js` pelos reais.
 - [ ] Fotos: colocar os originais em `frontend/src/assets/images/originais/<categoria>/`, rodar `npm run optimize-images` e importar o `.webp` no catálogo (`image: foto`).
 - [ ] Trocar os depoimentos de exemplo (`src/data/testimonials.js`) e o texto da página Sobre.
