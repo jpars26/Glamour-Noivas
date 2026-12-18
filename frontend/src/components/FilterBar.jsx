@@ -56,7 +56,7 @@ const FilterBar = ({
             {options.sizes.map((size) => (
               <Chip key={size} active={selected.sizes.includes(size)} onClick={() => onToggle("tamanho", size)}>
                 {size}
-                {sizeSuffix}
+                {sizeSuffix === " anos" && size === "1" ? " ano" : sizeSuffix}
               </Chip>
             ))}
           </Group>
