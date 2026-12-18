@@ -1,11 +1,11 @@
 import { useSearchParams } from "react-router-dom";
-import { FaWhatsapp, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
+import { FaWhatsapp, FaPhone, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 import Layout from "../layout/Layout";
 import Seo from "../components/Seo";
 import ScheduleForm from "../components/ScheduleForm";
 import Faq from "../components/Faq";
 import { SparkleDivider } from "../components/Sparkle";
-import store, { mapsSearchUrl } from "../config/store";
+import store, { mapsSearchUrl, whatsappDisplay } from "../config/store";
 import { CATEGORY_SLUGS } from "../data/categories";
 import { buildWhatsAppUrl, getDefaultMessage } from "../utils/whatsapp";
 
@@ -20,7 +20,8 @@ const ContactPage = () => {
   const occasion = CATEGORY_SLUGS.includes(params.get("ocasiao")) ? params.get("ocasiao") : "";
 
   const cards = [
-    { Icon: FaWhatsapp, title: "WhatsApp", text: store.phoneDisplay, href: buildWhatsAppUrl(getDefaultMessage()) },
+    { Icon: FaWhatsapp, title: "WhatsApp", text: whatsappDisplay(), href: buildWhatsAppUrl(getDefaultMessage()) },
+    { Icon: FaPhone, title: "Telefone", text: store.phoneDisplay, href: `tel:+${store.phoneNumber}` },
     { Icon: FaEnvelope, title: "E-mail", text: store.email, href: `mailto:${store.email}` },
     { Icon: FaMapMarkerAlt, title: "Endereço", text: `${store.address.street} — ${store.address.city}/${store.address.state}`, href: mapsSearchUrl() },
   ];
@@ -44,7 +45,7 @@ const ContactPage = () => {
             <li key={title}>
               <a
                 href={href}
-                target={href.startsWith("mailto") ? undefined : "_blank"}
+                target={/^(mailto|tel):/.test(href) ? undefined : "_blank"}
                 rel="noopener noreferrer"
                 className="flex items-center gap-4 rounded-3xl border border-line bg-surface p-5 transition-colors hover:border-champagne"
               >

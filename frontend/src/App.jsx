@@ -31,7 +31,8 @@ export const AppRoutes = () => (
 
 // Na prévia (npm run build:preview) a navegação fica em memória, porque o
 // site roda dentro de outra página e não pode trocar o endereço do navegador.
-const Router = import.meta.env.VITE_ROUTER === "memory" ? MemoryRouter : BrowserRouter;
+// __MEMORY_ROUTER__ é definido no vite.config.js (e como false nos testes).
+const Router = __MEMORY_ROUTER__ ? MemoryRouter : BrowserRouter;
 
 const App = () => (
   <HelmetProvider>

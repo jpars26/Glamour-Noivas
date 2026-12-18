@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FaInstagram, FaFacebookF, FaWhatsapp, FaTiktok } from "react-icons/fa";
-import store, { mapsSearchUrl } from "../config/store";
+import store, { mapsSearchUrl, whatsappDisplay } from "../config/store";
 import categories from "../data/categories";
 import { buildWhatsAppUrl, getDefaultMessage } from "../utils/whatsapp";
 import Logo from "./Logo";
@@ -51,6 +51,11 @@ const Footer = () => {
               <br />
               {store.address.city} - {store.address.state}
             </a>
+            <p className="mt-3 text-pearl/75">
+              WhatsApp {whatsappDisplay()}
+              <br />
+              <a href={`tel:+${store.phoneNumber}`} className="hover:text-champagne">Tel. {store.phoneDisplay}</a>
+            </p>
           </div>
           <div>
             <h2 className="eyebrow text-champagne">Horários</h2>

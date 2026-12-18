@@ -3,6 +3,10 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
+  define: {
+    // npm run build:preview liga a navegação em memória (prévia no claude.ai)
+    __MEMORY_ROUTER__: JSON.stringify(process.env.VITE_ROUTER === "memory"),
+  },
   server: {
     port: 3000,
   },

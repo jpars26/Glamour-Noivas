@@ -26,3 +26,9 @@ test("mensagem do cortejo lista cada criança com papel, look e idade", () => {
   expect(message).toContain("1. Alice (Daminha): Florzinha (Cód. DM0001) — tam. 4");
   expect(message).toContain("2. Criança 2 (Pajem): look a definir");
 });
+
+test("formatBrPhone formata celular e fixo", () => {
+  const { formatBrPhone } = require("../config/store");
+  expect(formatBrPhone("5535998849727")).toBe("(35) 99884-9727");
+  expect(formatBrPhone("553534215345")).toBe("(35) 3421-5345");
+});

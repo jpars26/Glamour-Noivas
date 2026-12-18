@@ -13,4 +13,5 @@ module.exports = {
   setupFiles: ["<rootDir>/src/tests/polyfills.js"],
   setupFilesAfterEnv: ["<rootDir>/src/tests/setupTests.js"],
   testEnvironment: "jsdom",
+  globals: { __MEMORY_ROUTER__: false },
 };
