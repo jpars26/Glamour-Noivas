@@ -24,7 +24,7 @@ const CategoryPage = () => {
 
   return (
     <Layout>
-      <Seo title={category.title} description={category.description} path={`/colecoes/${category.slug}`} />
+      <Seo path={`/colecoes/${category.slug}`} />
 
       <section className="relative overflow-hidden bg-gradient-to-b from-blush/50 to-pearl px-4 pb-6 pt-14 text-center sm:px-6">
         <span className={`mx-auto block h-1 w-16 rounded-full ${category.tint}`} />
@@ -63,13 +63,19 @@ const CategoryPage = () => {
         sizeSuffix={isKids ? " anos" : ""}
       />
 
-
       <ProductGrid
         products={filters.filtered}
         noun={category.itemNoun}
         hasActiveFilter={filters.hasActiveFilter}
         onClearFilters={filters.clear}
       />
+
+      {/* Texto sobre a coleção: ajuda o Google e as IAs a entender a página */}
+      <section className="mx-auto max-w-3xl px-4 pt-16 text-center sm:px-6">
+        <h2 className="section-title">{category.seoHeading}</h2>
+        <SparkleDivider className="mt-5" />
+        <p className="mt-6 text-base font-light leading-relaxed text-midnight/75">{category.seoText}</p>
+      </section>
 
       <Faq items={category.faq} />
 

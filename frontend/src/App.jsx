@@ -32,14 +32,19 @@ export const AppRoutes = () => (
 // __MEMORY_ROUTER__ é definido no vite.config.js (e como false nos testes).
 const Router = __MEMORY_ROUTER__ ? MemoryRouter : BrowserRouter;
 
-const App = () => (
-  <HelmetProvider>
-    <SelectionProvider>
-      <Router>
-        <AppRoutes />
-      </Router>
-    </SelectionProvider>
+// Provedores comuns ao navegador e à pré-renderização (src/entry-server.jsx).
+export const Providers = ({ children, helmetContext }) => (
+  <HelmetProvider context={helmetContext}>
+    <SelectionProvider>{children}</SelectionProvider>
   </HelmetProvider>
+);
+
+const App = () => (
+  <Providers>
+    <Router>
+      <AppRoutes />
+    </Router>
+  </Providers>
 );
 
 export default App;

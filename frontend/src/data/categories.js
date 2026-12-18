@@ -5,6 +5,8 @@
 // é criar o arquivo em data/catalog/ e uma entrada aqui.
 //
 // O `slug` também é o segmento da URL: /colecoes/<slug>.
+// Os campos `seo*` alimentam o título/descrição no Google e o parágrafo
+// "Sobre a coleção" no fim da página (lido pelo Google e pelas IAs).
 
 const categories = [
   {
@@ -18,6 +20,12 @@ const categories = [
     tint: "bg-noivas",
     itemNoun: ["vestido", "vestidos"],
     whatsappMessage: "Olá! Estou procurando meu vestido de noiva e gostaria de agendar uma prova.",
+    seoTitle: "Vestidos de Noiva em Pouso Alegre (MG)",
+    seoDescription:
+      "Vestidos de noiva princesa, sereia, evasê e minimalistas na Glamour Noivas, em Pouso Alegre (MG). Prova com hora marcada e ajuste com costureira.",
+    seoHeading: "Vestidos de noiva em Pouso Alegre",
+    seoText:
+      "Procurando vestido de noiva em Pouso Alegre ou no Sul de Minas? Na Glamour Noivas, no centro de Pouso Alegre, você prova vestidos de noiva princesa, sereia, evasê e minimalistas com atendimento com hora marcada. Cada vestido passa por ajuste com a nossa costureira para ficar perfeito no dia do casamento.",
     faq: [
       {
         q: "Com quanto tempo de antecedência devo escolher o vestido?",
@@ -40,6 +48,12 @@ const categories = [
     tint: "bg-ternos",
     itemNoun: ["terno", "ternos"],
     whatsappMessage: "Olá! Gostaria de ver ternos para o casamento (noivo / padrinhos).",
+    seoTitle: "Ternos para Noivo e Padrinhos em Pouso Alegre (MG)",
+    seoDescription:
+      "Ternos, smokings e trajes com colete para noivo, padrinhos, pais e formandos em Pouso Alegre (MG). Ajuste na prova e grupo combinando com o casamento.",
+    seoHeading: "Ternos para casamento em Pouso Alegre",
+    seoText:
+      "Precisa de terno para casamento em Pouso Alegre? A Glamour Noivas veste o noivo, os padrinhos e os pais com ternos slim e tradicionais, smokings e trajes com colete, do 44 ao 56. Barra, manga e cintura são ajustadas na prova, e gravatas e coletes podem seguir a paleta do casamento. Também atendemos formaturas.",
     faq: [
       {
         q: "Vocês vestem o noivo e os padrinhos juntos?",
@@ -62,6 +76,12 @@ const categories = [
     tint: "bg-debutantes",
     itemNoun: ["vestido", "vestidos"],
     whatsappMessage: "Olá! Estou organizando uma festa de 15 anos e gostaria de conhecer os vestidos de debutante.",
+    seoTitle: "Vestidos de Debutante (15 Anos) em Pouso Alegre (MG)",
+    seoDescription:
+      "Vestidos de debutante para festa de 15 anos em Pouso Alegre (MG): looks para a entrada, a valsa e a balada, incluindo vestidos 2 em 1 com saia removível.",
+    seoHeading: "Vestidos de debutante em Pouso Alegre",
+    seoText:
+      "Para a festa de 15 anos, a Glamour Noivas tem vestidos de debutante para cada momento da noite: a entrada, a valsa e a balada. Os modelos 2 em 1 têm saia removível, volumosos na entrada e curtos para dançar. Atendemos debutantes de Pouso Alegre e de toda a região do Sul de Minas.",
     faq: [
       {
         q: "O que é um vestido 2 em 1?",
@@ -83,6 +103,12 @@ const categories = [
     tint: "bg-festa",
     itemNoun: ["vestido", "vestidos"],
     whatsappMessage: "Olá! Gostaria de ver vestidos de festa / madrinha.",
+    seoTitle: "Vestidos de Festa e de Madrinha em Pouso Alegre (MG)",
+    seoDescription:
+      "Vestidos longos e midi para madrinhas, mães dos noivos, formaturas e convidadas em Pouso Alegre (MG). Paleta de cores para grupos de madrinhas.",
+    seoHeading: "Vestidos de festa e de madrinha em Pouso Alegre",
+    seoText:
+      "Vai ser madrinha, mãe dos noivos ou convidada? Na Glamour Noivas, em Pouso Alegre, você encontra vestidos de festa longos e midi em várias cores e modelagens. Para grupos de madrinhas, montamos a paleta do casamento e agendamos o atendimento de todas juntas.",
     faq: [
       {
         q: "Vocês atendem grupos de madrinhas?",
@@ -100,6 +126,12 @@ const categories = [
     tint: "bg-daminhas",
     itemNoun: ["vestido", "vestidos"],
     whatsappMessage: "Olá! Gostaria de ver vestidos de daminha para o meu casamento.",
+    seoTitle: "Vestidos de Daminha e Florista em Pouso Alegre (MG)",
+    seoDescription:
+      "Vestidos de daminha e florista de 1 a 12 anos em Pouso Alegre (MG), em branco, off-white e nas cores das madrinhas. Prova e ajuste para crianças.",
+    seoHeading: "Vestidos de daminha em Pouso Alegre",
+    seoText:
+      "Na Glamour Noivas, em Pouso Alegre, as daminhas e floristas de 1 a 12 anos ganham vestidos em branco, off-white e nas cores das madrinhas, combinando com o casamento. Usamos a idade como referência e confirmamos o tamanho na prova, que recomendamos fazer até 30 dias antes da cerimônia.",
     faq: [
       {
         q: "Como sei o tamanho certo para a criança?",
@@ -121,6 +153,12 @@ const categories = [
     tint: "bg-pajens",
     itemNoun: ["traje", "trajes"],
     whatsappMessage: "Olá! Gostaria de ver trajes de pajem para o meu casamento.",
+    seoTitle: "Roupa de Pajem para Casamento em Pouso Alegre (MG)",
+    seoDescription:
+      "Trajes de pajem de 1 a 12 anos em Pouso Alegre (MG): social completo, colete, suspensório e gravata-borboleta, combinando com o noivo.",
+    seoHeading: "Roupa de pajem em Pouso Alegre",
+    seoText:
+      "Os pajens de 1 a 12 anos também se vestem na Glamour Noivas, em Pouso Alegre: social completo, colete, suspensório e gravata-borboleta. Podemos montar o pajem como um mini-noivo, com as mesmas cores de gravata e colete do noivo e dos padrinhos.",
     faq: [
       {
         q: "O traje do pajem combina com o do noivo?",

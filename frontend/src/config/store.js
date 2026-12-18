@@ -15,15 +15,20 @@ const store = {
     state: "MG",
   },
   hours: [
-    { days: "Segunda a sexta", time: "09h às 18h" },
-    { days: "Sábado", time: "09h às 13h" },
+    // `schemaDays`, `opens` e `closes` vão para os dados estruturados do Google.
+    { days: "Segunda a sexta", time: "09h às 18h", schemaDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" },
+    { days: "Sábado", time: "09h às 13h", schemaDays: ["Saturday"], opens: "09:00", closes: "13:00" },
   ],
+  // Cidades/regiões atendidas (SEO local e dados estruturados).
+  region: "Sul de Minas",
   social: {
     instagram: "https://www.instagram.com/glaamournoivass/",
     facebook: "https://www.facebook.com/glamournoivass/",
     tiktok: "", // opcional
   },
-  siteUrl: "https://www.glamournoivas.com.br",
+  // Endereço oficial do site (canonical, sitemap, Open Graph). Enquanto o
+  // domínio próprio não aponta para o Firebase, use o endereço do Hosting.
+  siteUrl: "https://glamour-noivas.web.app",
 };
 
 // "5535998849727" -> "(35) 99884-9727"

@@ -18,7 +18,7 @@ const AboutPage = () => {
 
   return (
     <Layout>
-      <Seo title="Nossa história" description={`Conheça a ${store.name}.`} path="/sobre" />
+      <Seo path="/sobre" />
 
       <section className="bg-midnight px-4 py-24 text-center text-pearl sm:px-6">
         <Sparkle size={24} twinkle className="mx-auto text-champagne" />

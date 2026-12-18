@@ -1,5 +1,6 @@
 import { useSearchParams } from "react-router-dom";
 import { FaWhatsapp, FaPhone, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
+import { GENERAL_FAQ } from "../data/faq";
 import Layout from "../layout/Layout";
 import Seo from "../components/Seo";
 import ScheduleForm from "../components/ScheduleForm";
@@ -9,11 +10,6 @@ import store, { mapsSearchUrl, whatsappDisplay } from "../config/store";
 import { CATEGORY_SLUGS } from "../data/categories";
 import { buildWhatsAppUrl, getDefaultMessage } from "../utils/whatsapp";
 
-const GENERAL_FAQ = [
-  { q: "Preciso agendar para ir à loja?", a: "Para provas recomendamos agendar, assim separamos as peças e uma consultora fica só com você." },
-  { q: "Quais as formas de pagamento?", a: "Cartão de crédito, PIX e parcelamento. Consulte condições especiais para pacotes (ex.: noivo e padrinhos, ou daminhas e pajens)." },
-  { q: "Com quanto tempo de antecedência devo reservar?", a: "Noivas: 6 a 12 meses. Debutantes e madrinhas: 3 a 6 meses. Ternos: 1 a 3 meses. Daminhas e pajens: até 60 dias antes." },
-];
 
 const ContactPage = () => {
   const [params] = useSearchParams();
@@ -28,7 +24,7 @@ const ContactPage = () => {
 
   return (
     <Layout>
-      <Seo title="Agende sua prova" description={`Agende sua prova na ${store.name}.`} path="/contato" />
+      <Seo path="/contato" />
 
       <section className="bg-gradient-to-b from-blush/60 to-pearl px-4 pb-10 pt-16 text-center sm:px-6">
         <p className="eyebrow">Atendimento com hora marcada</p>

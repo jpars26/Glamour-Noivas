@@ -21,15 +21,24 @@ const readStorage = () => {
 const toStoredItem = ({ id, code, name, category, image }) => ({ id, code, name, category, image });
 
 export const SelectionProvider = ({ children }) => {
-  const [items, setItems] = useState(readStorage);
+  // Começa vazio e lê o localStorage depois de montar: assim o HTML gerado no
+  // build (pré-renderização) e o primeiro render no navegador são iguais.
+  const [items, setItems] = useState([]);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    setItems(readStorage());
+    setLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!loaded) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     } catch {
       // modo privado / storage cheio: segue só em memória
     }
-  }, [items]);
+  }, [items, loaded]);
 
   const isSelected = useCallback((id) => items.some((item) => item.id === id), [items]);
 

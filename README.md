@@ -54,6 +54,15 @@ Mesma base técnica do site da Iara Noivas (React + Vite + Tailwind + GSAP + Fir
 5. **Galeria "Glamour Real"** com fotos de clientes filtradas por momento.
 6. **Lookbook de debutante** em formato stories (vertical, deslizando).
 
+## SEO (Google e assistentes de IA)
+
+- **Pré-renderização:** o `npm run build` gera um HTML completo para cada página (`scripts/prerender.js` + `src/entry-server.jsx`). Robôs que não executam JavaScript, como os da maioria das IAs, leem o conteúdo inteiro.
+- **Títulos e descrições** de cada página ficam em `src/seo/meta.js`, e os das coleções nos campos `seo*` de `src/data/categories.js`. Todos mencionam Pouso Alegre (MG).
+- **Dados estruturados** (`src/seo/schema.js`): loja (`ClothingStore`, com endereço, horários, WhatsApp e coleções), perguntas frequentes (`FAQPage`) e trilha de navegação (`BreadcrumbList`).
+- **Gerados no build:** `sitemap.xml`, `robots.txt` (libera buscadores e IAs) e `llms.txt` (resumo da loja para IAs).
+- **Imagem de compartilhamento:** `public/og-image.jpg` (1200×630).
+- **Domínio próprio:** ao apontar o domínio para o Firebase, troque `siteUrl` em `src/config/store.js`.
+
 ## Como rodar
 
 ```bash

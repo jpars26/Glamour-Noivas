@@ -8,3 +8,4 @@ coverage/
 *.log
 .firebase/
 build-preview/
+build-ssr/

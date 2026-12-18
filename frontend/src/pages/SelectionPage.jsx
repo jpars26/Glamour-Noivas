@@ -18,7 +18,7 @@ const SelectionPage = () => {
 
   return (
     <Layout>
-      <Seo title="Minha seleção" path="/minha-selecao" />
+      <Seo path="/minha-selecao" />
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="text-center">
           <p className="eyebrow">Seus favoritos</p>

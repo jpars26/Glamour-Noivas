@@ -1,16 +1,19 @@
 import { Helmet } from "react-helmet-async";
-import store from "../config/store";
+import { absoluteUrl, getPageMeta, OG_IMAGE } from "../seo/meta";
 
-const Seo = ({ title, description, path = "" }) => {
-  const fullTitle = title ? `${title} | ${store.name}` : `${store.name} | Noivas, Debutantes, Daminhas e Pajens`;
-  const url = `${store.siteUrl}${path}`;
+// Título/descrição vêm de src/seo/meta.js (mesma fonte do HTML pré-renderizado).
+const Seo = ({ path = "/" }) => {
+  const { title, description, noindex } = getPageMeta(path);
+  const url = absoluteUrl(path);
   return (
     <Helmet>
-      <title>{fullTitle}</title>
-      {description && <meta name="description" content={description} />}
-      <meta property="og:title" content={fullTitle} />
-      {description && <meta property="og:description" content={description} />}
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
+      <meta property="og:image" content={absoluteUrl(OG_IMAGE)} />
       <link rel="canonical" href={url} />
     </Helmet>
   );

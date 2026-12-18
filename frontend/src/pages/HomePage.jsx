@@ -5,6 +5,8 @@ import MomentPicker from "../components/MomentPicker";
 import HowItWorks from "../components/HowItWorks";
 import Testimonials from "../components/Testimonials";
 import ProductCard from "../components/ProductCard";
+import { SparkleDivider } from "../components/Sparkle";
+import store from "../config/store";
 import catalog from "../data/catalog";
 import { useReveal } from "../hooks/useReveal";
 
@@ -18,10 +20,7 @@ const HomePage = () => {
 
   return (
     <Layout>
-      <Seo
-        description="Vestidos de noiva, ternos, debutantes, festa, daminhas e pajens. Vista todos os momentos do seu evento num só lugar."
-        path="/"
-      />
+      <Seo path="/" />
       <Hero />
       <MomentPicker />
 
@@ -37,6 +36,20 @@ const HomePage = () => {
       </section>
 
       <HowItWorks />
+
+      {/* Apresentação local: quem somos, onde estamos, o que vestimos */}
+      <section className="mx-auto max-w-3xl px-4 pt-20 text-center sm:px-6">
+        <p className="eyebrow">Desde {store.since}</p>
+        <h2 className="section-title mt-3">Loja de noivas em {store.address.city}</h2>
+        <SparkleDivider className="mt-5" />
+        <p className="mt-6 text-base font-light leading-relaxed text-midnight/75">
+          A {store.name} fica na {store.address.street}, em {store.address.city} ({store.address.state}),
+          e atende noivas e famílias de todo o {store.region}. Aqui você encontra vestidos de noiva,
+          ternos para o noivo e os padrinhos, vestidos de debutante para a festa de 15 anos, vestidos
+          de festa e de madrinha, e roupas de daminha e pajem — tudo com prova, ajuste e atendimento
+          com hora marcada.
+        </p>
+      </section>
       <Testimonials />
     </Layout>
   );

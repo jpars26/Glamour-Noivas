@@ -1,7 +1,7 @@
 // Link da página já filtrado pelo código do modelo (?codigo=D0003), para
 // quem receber abrir direto na peça. Os outros filtros são removidos para
 // não esconderem a peça compartilhada.
-export const buildItemShareUrl = (code, href = window.location.href) => {
+export const buildItemShareUrl = (code, href) => {
   if (!code) return href;
   const url = new URL(href);
   ["cor", "modelo", "tamanho"].forEach((param) => url.searchParams.delete(param));

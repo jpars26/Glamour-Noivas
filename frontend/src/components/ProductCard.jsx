@@ -3,6 +3,7 @@ import { FaHeart, FaRegHeart, FaWhatsapp, FaShareAlt } from "react-icons/fa";
 import { useSelection } from "../context/SelectionContext";
 import { buildWhatsAppUrl, getSingleItemMessage } from "../utils/whatsapp";
 import { buildItemShareUrl, sharePage } from "../utils/share";
+import { absoluteUrl } from "../seo/meta";
 import { displayLabel } from "../utils/productFilters";
 import ProductImage from "./ProductImage";
 import { Sparkle } from "./Sparkle";
@@ -22,6 +23,9 @@ const ProductCard = ({ product }) => {
     toggle(product);
   };
 
+  // Link da peça: página da coleção já filtrada pelo código (?codigo=T0001).
+  const itemUrl = buildItemShareUrl(product.code, absoluteUrl(`/colecoes/${product.category}`));
+
   // Toque duplo na foto (celular) adiciona à seleção, como na Iara.
   const handleTouch = () => {
     const now = Date.now();
@@ -30,7 +34,7 @@ const ProductCard = ({ product }) => {
   };
 
   const handleShare = async () => {
-    const result = await sharePage(buildItemShareUrl(product.code));
+    const result = await sharePage(itemUrl);
     if (result === "copied") {
       setToast("Link copiado!");
       setTimeout(() => setToast(""), 1800);
@@ -83,7 +87,7 @@ const ProductCard = ({ product }) => {
 
         <div className="mt-3 flex items-center justify-center gap-2">
           <a
-            href={buildWhatsAppUrl(getSingleItemMessage(product, buildItemShareUrl(product.code)))}
+            href={buildWhatsAppUrl(getSingleItemMessage(product, itemUrl))}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-[0.65rem] uppercase tracking-[0.18em] text-midnight transition-colors hover:border-[#25D366] hover:text-[#1a9e4b]"
