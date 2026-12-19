@@ -6,7 +6,7 @@ import Seo from "../components/Seo";
 import WhatsAppBooking from "../components/WhatsAppBooking";
 import Faq from "../components/Faq";
 import { SparkleDivider } from "../components/Sparkle";
-import store, { mapsSearchUrl, whatsappDisplay } from "../config/store";
+import store, { formatBrPhone, mapsSearchUrl, whatsappNumbers } from "../config/store";
 import { CATEGORY_SLUGS } from "../data/categories";
 import { buildWhatsAppUrl, getDefaultMessage } from "../utils/whatsapp";
 
@@ -16,7 +16,12 @@ const ContactPage = () => {
   const occasion = CATEGORY_SLUGS.includes(params.get("ocasiao")) ? params.get("ocasiao") : "";
 
   const cards = [
-    { Icon: FaWhatsapp, title: "WhatsApp", text: whatsappDisplay(), href: buildWhatsAppUrl(getDefaultMessage()) },
+    ...whatsappNumbers().map((number, index) => ({
+      Icon: FaWhatsapp,
+      title: index ? `WhatsApp ${index + 1}` : "WhatsApp",
+      text: formatBrPhone(number),
+      href: buildWhatsAppUrl(getDefaultMessage(), number),
+    })),
     { Icon: FaPhone, title: "Telefone", text: store.phoneDisplay, href: `tel:+${store.phoneNumber}` },
     { Icon: FaEnvelope, title: "E-mail", text: store.email, href: `mailto:${store.email}` },
     { Icon: FaMapMarkerAlt, title: "Endereço", text: `${store.address.street} — ${store.address.city}/${store.address.state}`, href: mapsSearchUrl() },

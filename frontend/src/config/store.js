@@ -7,7 +7,8 @@ const store = {
   since: 2003, // ano de fundação (aparece na página Sobre)
   phoneDisplay: "(35) 3421-5345", // telefone fixo
   phoneNumber: "553534215345", // fixo, só dígitos (link tel:)
-  whatsappNumber: "5535998849727", // DDI + DDD + número, só dígitos
+  whatsappNumber: "5535998849727", // principal (botões do site): DDI + DDD + número, só dígitos
+  whatsappNumber2: "5535999373905", // segundo WhatsApp (aparece em Contato e no rodapé); "" para esconder
   email: "glamournoivas2023@gmail.com",
   address: {
     street: "Av. Doutor Lisboa, 119 - Centro",
@@ -41,6 +42,9 @@ export const formatBrPhone = (digits) => {
 };
 
 export const whatsappDisplay = () => formatBrPhone(store.whatsappNumber);
+
+// Todos os WhatsApps da loja, o principal primeiro.
+export const whatsappNumbers = () => [store.whatsappNumber, store.whatsappNumber2].filter(Boolean);
 
 export const mapsSearchUrl = () =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(

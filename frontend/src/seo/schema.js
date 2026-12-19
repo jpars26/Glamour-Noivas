@@ -1,7 +1,7 @@
 // Dados estruturados (schema.org / JSON-LD) e llms.txt.
 // O Google usa para o painel da loja, horários, perguntas frequentes e trilha
 // de navegação; as IAs usam para entender o que a loja é e onde fica.
-import store, { formatBrPhone } from "../config/store";
+import store, { formatBrPhone, whatsappNumbers } from "../config/store";
 import categories, { getCategory } from "../data/categories";
 import { GENERAL_FAQ } from "../data/faq";
 import { absoluteUrl, getPageMeta, INDEXABLE_PATHS, OG_IMAGE } from "./meta";
@@ -33,13 +33,12 @@ export const businessSchema = () => ({
     { "@type": "City", name: store.address.city },
     { "@type": "AdministrativeArea", name: store.region },
   ],
-  contactPoint: {
+  contactPoint: whatsappNumbers().map((number) => ({
     "@type": "ContactPoint",
     contactType: "customer service",
-    telephone: e164(store.whatsappNumber),
-    contactOption: "WhatsApp",
+    telephone: e164(number),
     availableLanguage: "pt-BR",
-  },
+  })),
   openingHoursSpecification: store.hours.map((hour) => ({
     "@type": "OpeningHoursSpecification",
     dayOfWeek: hour.schemaDays,
@@ -117,7 +116,7 @@ export const buildLlmsTxt = () => {
     "",
     `- Endereço: ${store.address.street}, ${store.address.city} - ${store.address.state}, Brasil`,
     `- Telefone: ${store.phoneDisplay}`,
-    `- WhatsApp: ${formatBrPhone(store.whatsappNumber)} (https://wa.me/${store.whatsappNumber})`,
+    ...whatsappNumbers().map((number) => `- WhatsApp: ${formatBrPhone(number)} (https://wa.me/${number})`),
     `- E-mail: ${store.email}`,
     `- Horário: ${store.hours.map((hour) => `${hour.days}, ${hour.time}`).join("; ")}`,
     `- Fundada em: ${store.since}`,

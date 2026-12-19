@@ -19,3 +19,10 @@ test("formatBrPhone formata celular e fixo", () => {
   expect(formatBrPhone("5535998849727")).toBe("(35) 99884-9727");
   expect(formatBrPhone("553534215345")).toBe("(35) 3421-5345");
 });
+
+test("o segundo WhatsApp aparece formatado e com link próprio", () => {
+  const { formatBrPhone, whatsappNumbers } = require("../config/store");
+  expect(whatsappNumbers()).toEqual(["5535998849727", "5535999373905"]);
+  expect(formatBrPhone("5535999373905")).toBe("(35) 99937-3905");
+  expect(buildWhatsAppUrl("Oi", "5535999373905")).toBe("https://wa.me/5535999373905?text=Oi");
+});

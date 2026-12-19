@@ -32,7 +32,7 @@ test("schema da loja tem endereço, horários e WhatsApp", () => {
   expect(schema["@type"]).toBe("ClothingStore");
   expect(schema.address.addressLocality).toBe("Pouso Alegre");
   expect(schema.openingHoursSpecification).toHaveLength(2);
-  expect(schema.contactPoint.telephone).toBe("+5535998849727");
+  expect(schema.contactPoint.map((point) => point.telephone)).toEqual(["+5535998849727", "+5535999373905"]);
   expect(schema.hasOfferCatalog.itemListElement).toHaveLength(categories.length);
 });
 

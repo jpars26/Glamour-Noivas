@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FaInstagram, FaFacebookF, FaWhatsapp, FaTiktok } from "react-icons/fa";
-import store, { mapsSearchUrl, whatsappDisplay } from "../config/store";
+import store, { formatBrPhone, mapsSearchUrl, whatsappNumbers } from "../config/store";
 import categories from "../data/categories";
 import { buildWhatsAppUrl, getDefaultMessage } from "../utils/whatsapp";
 import Logo from "./Logo";
@@ -53,9 +53,12 @@ const Footer = () => {
               {store.address.city} - {store.address.state}
             </a>
             <p className="mt-3 text-pearl/75">
-              WhatsApp {whatsappDisplay()}
-              <br />
-              <a href={`tel:+${store.phoneNumber}`} className="hover:text-champagne">Tel. {store.phoneDisplay}</a>
+              {whatsappNumbers().map((number) => (
+                <a key={number} href={buildWhatsAppUrl(getDefaultMessage(), number)} target="_blank" rel="noopener noreferrer" className="block hover:text-champagne">
+                  WhatsApp {formatBrPhone(number)}
+                </a>
+              ))}
+              <a href={`tel:+${store.phoneNumber}`} className="block hover:text-champagne">Tel. {store.phoneDisplay}</a>
             </p>
           </div>
           <div>
