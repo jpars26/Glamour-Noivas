@@ -17,7 +17,7 @@ export const businessSchema = () => ({
   slogan: store.slogan,
   url: absoluteUrl("/"),
   image: absoluteUrl(OG_IMAGE),
-  logo: absoluteUrl("/favicon.svg"),
+  logo: absoluteUrl("/icon-512.png"),
   description: getPageMeta("/").description,
   foundingDate: String(store.since),
   telephone: e164(store.phoneNumber),
