@@ -3,7 +3,6 @@ import { BrowserRouter, MemoryRouter, Routes, Route, Navigate } from "react-rout
 import { HelmetProvider } from "react-helmet-async";
 import { SelectionProvider } from "./context/SelectionContext";
 import RouteEffects from "./components/RouteEffects";
-import PaletteSwitch from "./components/PaletteSwitch";
 import HomePage from "./pages/HomePage";
 import { MonogramLetters } from "./components/Monogram";
 const CollectionsPage = lazy(() => import("./pages/CollectionsPage"));
@@ -18,7 +17,7 @@ export const AppRoutes = () => (
     <Suspense
       fallback={
         <div className="flex min-h-screen items-center justify-center bg-pearl">
-          <MonogramLetters className="w-16 animate-pulse text-champagne/60" />
+          <MonogramLetters className="w-16 animate-pulse text-brand/40" />
         </div>
       }
     >
@@ -52,7 +51,6 @@ const App = () => (
     <Router>
       <AppRoutes />
     </Router>
-    {__MEMORY_ROUTER__ && <PaletteSwitch />}
   </Providers>
 );
 

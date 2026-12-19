@@ -21,7 +21,8 @@ Mesma base técnica do site da Iara Noivas (React + Vite + Tailwind + GSAP + Fir
 ## O que é diferente (para não ficar igual)
 
 **Identidade visual**
-- Paleta **pérola + azul-noite + champanhe** (a Iara usa bone/preto/vinho).
+- Paleta do logo oficial: **magenta + dourado** sobre fundo claro rosado (a Iara usa bone/preto/vinho). Cores em `frontend/src/index.css`.
+- **Monograma GN** do logo (`Monogram.jsx`) no topo da home, no rodapé, na página Sobre, no favicon e nas peças sem foto.
 - Tipografia **Cormorant Garamond + Jost + logotipo em caligrafia (Pinyon Script)** (a Iara usa Fraunces/Manrope/Space Grotesk).
 - Fotos em **moldura de arco** e botões em **pílula** (a Iara usa cantos retos).
 - Elemento de assinatura: o **brilho de 4 pontas** ✦ (a Iara usa a "etiqueta de tecido").

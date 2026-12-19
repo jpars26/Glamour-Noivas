@@ -32,7 +32,7 @@ const Monogram = ({ size = 48, ring = false, ringClassName = "text-champagne", c
 
 // Divisor com o GN no centro (variação do SparkleDivider, para pontos de destaque).
 export const MonogramDivider = ({ className = "" }) => (
-  <div className={`flex items-center justify-center gap-4 text-champagne ${className}`} aria-hidden="true">
+  <div className={`flex items-center justify-center gap-4 text-champagne-dark ${className}`} aria-hidden="true">
     <span className="h-px w-16 bg-gradient-to-r from-transparent to-champagne/70" />
     <MonogramLetters className="w-8" />
     <span className="h-px w-16 bg-gradient-to-l from-transparent to-champagne/70" />

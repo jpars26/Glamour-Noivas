@@ -2,25 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Paletas (valores R G B). "atual" = azul-noite + champanhe;
-   "loja" = magenta + dourado do logo oficial (html[data-theme="loja"]). */
+/* Paleta da Glamour Noivas (valores R G B), tirada do logo oficial.
+   A paleta anterior (azul-noite + champanhe) era:
+   pearl 250 246 241 · brand/midnight 31 34 53 · champagne 184 147 90 ·
+   champagne-dark 143 110 60 · blush 239 217 210 · line 231 221 209 */
 :root {
-  --c-pearl: 250 246 241;      /* #FAF6F1 */
-  --c-brand: 31 34 53;         /* #1F2235 */
-  --c-midnight: 31 34 53;      /* #1F2235 */
-  --c-champagne: 184 147 90;   /* #B8935A */
-  --c-champagne-dark: 143 110 60; /* #8F6E3C */
-  --c-blush: 239 217 210;      /* #EFD9D2 */
-  --c-line: 231 221 209;       /* #E7DDD1 */
-}
-html[data-theme="loja"] {
-  --c-pearl: 252 247 248;      /* #FCF7F8 */
-  --c-brand: 166 2 76;         /* #A6024C magenta do logo */
-  --c-midnight: 58 14 36;      /* #3A0E24 vinho bem escuro (texto) */
-  --c-champagne: 255 209 71;   /* #FFD147 dourado do logo */
-  --c-champagne-dark: 163 117 10; /* #A3750A dourado escuro (texto sobre claro) */
-  --c-blush: 246 218 229;      /* #F6DAE5 rosado */
-  --c-line: 238 214 224;       /* #EED6E0 */
+  --c-pearl: 252 247 248;         /* #FCF7F8 fundo claro rosado */
+  --c-brand: 166 2 76;            /* #A6024C magenta do logo (fundos de destaque) */
+  --c-midnight: 58 14 36;         /* #3A0E24 vinho bem escuro (texto) */
+  --c-champagne: 255 209 71;      /* #FFD147 dourado do logo (sobre o magenta) */
+  --c-champagne-dark: 163 117 10; /* #A3750A dourado escuro (sobre fundo claro) */
+  --c-blush: 246 218 229;         /* #F6DAE5 rosado */
+  --c-line: 238 214 224;          /* #EED6E0 */
 }
 
 @layer base {

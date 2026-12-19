@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Paleta Glamour: pérola + azul-noite + champanhe.
+        // Paleta Glamour: magenta + dourado do logo oficial (valores em src/index.css).
         // (A Iara usa bone/ink/vinho com cantos retos — aqui é tudo mais
         // quente, com arcos e pílulas.)
         // Cores da marca vêm de variáveis CSS (src/index.css), para poder

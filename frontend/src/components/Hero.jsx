@@ -15,7 +15,7 @@ const ARCHES = [
 ];
 
 const SPARKLES = [
-  { top: "8%", left: "12%", size: 14, delay: "0s" },
+  { top: "8%", left: "12%", size: 14, delay: "0s", desktopOnly: true }, // no celular cairia sobre o selo GN
   { top: "18%", left: "88%", size: 20, delay: "0.6s" },
   { top: "70%", left: "6%", size: 12, delay: "1.2s" },
   { top: "82%", left: "92%", size: 16, delay: "0.3s" },
@@ -32,7 +32,7 @@ const Hero = ({ images = [] }) => {
           key={index}
           size={sparkle.size}
           twinkle
-          className="absolute text-champagne/70"
+          className={`absolute text-champagne/70 ${sparkle.desktopOnly ? "hidden md:block" : ""}`}
           style={{ top: sparkle.top, left: sparkle.left, animationDelay: sparkle.delay }}
         />
       ))}
@@ -40,7 +40,7 @@ const Hero = ({ images = [] }) => {
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-24">
         <div className="text-center md:text-left">
           <div className="flex items-center justify-center gap-3 md:justify-start">
-            <Monogram ring size={46} className="text-midnight" />
+            <Monogram ring size={46} ringClassName="text-champagne-dark" className="text-brand" />
             <p className="eyebrow">{store.name} · desde {store.since}</p>
           </div>
           <h1 className="mt-4 font-display text-5xl font-medium leading-[1.05] text-midnight sm:text-6xl">

@@ -26,7 +26,7 @@ const ProductImage = ({ product, className = "", compact = false }) => {
           aria-label={`${product.name} — foto em breve`}
         >
           <span className={`h-1 w-10 rounded-full ${category?.tint ?? "bg-champagne"}`} />
-          <MonogramLetters className={`${compact ? "w-6" : "w-12"} text-champagne/80`} />
+          <MonogramLetters className={`${compact ? "w-6" : "w-12"} text-champagne-dark/70`} />
           {!compact && (
             <>
               <span className="font-display text-2xl italic text-midnight/80">{product.name}</span>
