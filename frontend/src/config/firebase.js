@@ -14,12 +14,29 @@ const firebaseConfig = {
 
 export const isFirebaseConfigured = Boolean(firebaseConfig.projectId);
 
+// App Check (proteção contra robôs que chamam o banco sem passar pelo site).
+// Liga quando existir a chave do reCAPTCHA v3 em VITE_RECAPTCHA_SITE_KEY
+// (frontend/.env.production). Depois, ative a "aplicação obrigatória" do
+// Firestore em Console do Firebase > App Check.
+const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
+
 let dbPromise = null;
 const getDb = () => {
   if (!dbPromise) {
-    dbPromise = Promise.all([import("firebase/app"), import("firebase/firestore")]).then(
-      ([{ initializeApp }, { getFirestore }]) => getFirestore(initializeApp(firebaseConfig))
-    );
+    dbPromise = Promise.all([
+      import("firebase/app"),
+      import("firebase/firestore"),
+      recaptchaSiteKey ? import("firebase/app-check") : null,
+    ]).then(([{ initializeApp }, { getFirestore }, appCheck]) => {
+      const app = initializeApp(firebaseConfig);
+      if (appCheck) {
+        appCheck.initializeAppCheck(app, {
+          provider: new appCheck.ReCaptchaV3Provider(recaptchaSiteKey),
+          isTokenAutoRefreshEnabled: true,
+        });
+      }
+      return getFirestore(app);
+    });
   }
   return dbPromise;
 };

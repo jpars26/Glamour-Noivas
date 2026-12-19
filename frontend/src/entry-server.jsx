@@ -27,14 +27,26 @@ const streamToString = (stream) =>
     stream.on("error", reject);
   });
 
-export const render = async (url) => {
-  const helmetContext = {};
+const renderOnce = async (url) => {
   const { prelude } = await prerenderToNodeStream(
-    <Providers helmetContext={helmetContext}>
+    <Providers helmetContext={{}}>
       <StaticRouter location={url}>
         <AppRoutes />
       </StaticRouter>
-    </Providers>
+    </Providers>,
+    // Sem limite de tamanho: o React não "separa" blocos grandes num trecho
+    // escondido + <script> inline (bloqueado pela Content-Security-Policy).
+    { progressiveChunkSize: Number.POSITIVE_INFINITY }
   );
   return streamToString(prelude);
+};
+
+// O conteúdo precisa sair direto no HTML, visível e sem <script> inline
+// (compatível com a Content-Security-Policy do firebase.json).
+export const render = async (url) => {
+  const html = await renderOnce(url);
+  if (/<div hidden id="S:|<script>/.test(html)) {
+    throw new Error(`Pré-renderização de ${url} ainda tem conteúdo escondido (Suspense)`);
+  }
+  return html;
 };

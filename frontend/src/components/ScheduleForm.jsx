@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import { saveDocument, isFirebaseConfigured } from "../config/firebase";
 import categories, { getCategory } from "../data/categories";
@@ -16,11 +16,43 @@ const labelClass = "text-[0.7rem] uppercase tracking-[0.2em] text-midnight/60";
 
 const EMPTY = { nome: "", telefone: "", ocasiao: "", dataEvento: "", mensagem: "" };
 
+// Limites — os mesmos do firestore.rules (o banco recusa o que passar disso).
+export const LIMITS = { nome: 80, mensagem: 1000 };
+export const OCCASIONS = [...categories.map((category) => category.slug), "outro"];
+
+// Proteções contra robôs e envios repetidos:
+//  - campo "armadilha" invisível: pessoas não veem, robôs preenchem;
+//  - tempo mínimo de preenchimento: robôs enviam em milissegundos;
+//  - intervalo entre envios do mesmo navegador;
+//  - tempo máximo de espera: sem internet, o Firestore ficaria "pensando"
+//    para sempre — depois disso mostramos o WhatsApp.
+const MIN_FILL_MS = 3000;
+const COOLDOWN_MS = 60_000;
+const SAVE_TIMEOUT_MS = 12_000;
+const LAST_SENT_KEY = "glamour:ultimoAgendamento";
+
+const withTimeout = (promise, ms) =>
+  Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms)),
+  ]);
+
+const readLastSent = () => {
+  try {
+    return Number(localStorage.getItem(LAST_SENT_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+};
+
 export const validateSchedule = (data, today = new Date()) => {
   const errors = {};
   if (!data.nome.trim()) errors.nome = "Conte para a gente o seu nome";
+  else if (data.nome.trim().length > LIMITS.nome) errors.nome = `Use até ${LIMITS.nome} caracteres`;
+  else if (/[<>]/.test(data.nome)) errors.nome = "Use só letras no nome";
   if (!/^\d{10,11}$/.test(data.telefone)) errors.telefone = "Digite o WhatsApp com DDD (só números)";
-  if (!data.ocasiao) errors.ocasiao = "Escolha a ocasião";
+  if (!OCCASIONS.includes(data.ocasiao)) errors.ocasiao = "Escolha a ocasião";
+  if (data.mensagem.trim().length > LIMITS.mensagem) errors.mensagem = `Use até ${LIMITS.mensagem} caracteres`;
   if (data.dataEvento) {
     const todayIso = today.toISOString().slice(0, 10);
     if (data.dataEvento < todayIso) errors.dataEvento = "A data do evento já passou";
@@ -41,8 +73,10 @@ export const buildScheduleMessage = (data) => {
     .join("\n");
 };
 
-const ScheduleForm = ({ defaultOccasion = "" }) => {
+const ScheduleForm = ({ defaultOccasion = "", minFillMs = MIN_FILL_MS }) => {
   const [data, setData] = useState({ ...EMPTY, ocasiao: defaultOccasion });
+  const [trap, setTrap] = useState("");
+  const openedAt = useRef(Date.now());
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [lastMessage, setLastMessage] = useState("");
@@ -64,6 +98,18 @@ const ScheduleForm = ({ defaultOccasion = "" }) => {
     const message = buildScheduleMessage(data);
     setLastMessage(message);
 
+    // Robô: finge que deu certo e não grava nada.
+    if (trap || Date.now() - openedAt.current < minFillMs) {
+      setStatus("sent");
+      return;
+    }
+
+    // Envio repetido em menos de 1 minuto no mesmo navegador.
+    if (Date.now() - readLastSent() < COOLDOWN_MS) {
+      setStatus("cooldown");
+      return;
+    }
+
     // Sem Firebase configurado (ex.: ambiente local), segue direto pro WhatsApp.
     if (!isFirebaseConfigured) {
       window.open(buildWhatsAppUrl(message), "_blank", "noopener");
@@ -74,14 +120,20 @@ const ScheduleForm = ({ defaultOccasion = "" }) => {
 
     setStatus("sending");
     try {
-      await saveDocument("agendamentos", {
+      await withTimeout(saveDocument("agendamentos", {
         nome: data.nome.trim(),
         telefone: data.telefone,
         ocasiao: data.ocasiao,
         dataEvento: data.dataEvento || null,
         mensagem: data.mensagem.trim(),
         origem: "site",
-      });
+      }), SAVE_TIMEOUT_MS);
+      try {
+        localStorage.setItem(LAST_SENT_KEY, String(Date.now()));
+      } catch {
+        // sem localStorage: segue sem o intervalo
+      }
+      openedAt.current = Date.now();
       setStatus("sent");
       setData({ ...EMPTY, ocasiao: defaultOccasion });
     } catch (error) {
@@ -110,10 +162,10 @@ const ScheduleForm = ({ defaultOccasion = "" }) => {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="grid gap-5 rounded-3xl border border-line bg-surface p-6 sm:grid-cols-2 sm:p-8" data-testid="schedule-form">
+    <form onSubmit={handleSubmit} noValidate className="relative grid gap-5 rounded-3xl border border-line bg-surface p-6 sm:grid-cols-2 sm:p-8" data-testid="schedule-form">
       <div className="sm:col-span-2">
         <label htmlFor="nome" className={labelClass}>Seu nome</label>
-        <input id="nome" name="nome" value={data.nome} onChange={handleChange} className={inputClass} aria-invalid={!!errors.nome} />
+        <input id="nome" name="nome" autoComplete="name" maxLength={LIMITS.nome} value={data.nome} onChange={handleChange} className={inputClass} aria-invalid={!!errors.nome} />
         {errors.nome && <p role="alert" className="mt-1 text-xs text-red-700">{errors.nome}</p>}
       </div>
 
@@ -155,13 +207,27 @@ const ScheduleForm = ({ defaultOccasion = "" }) => {
 
       <div className="sm:col-span-2">
         <label htmlFor="mensagem" className={labelClass}>Conte um pouco do que você procura</label>
-        <textarea id="mensagem" name="mensagem" rows={4} value={data.mensagem} onChange={handleChange} className={inputClass} />
+        <textarea id="mensagem" name="mensagem" rows={4} maxLength={LIMITS.mensagem} value={data.mensagem} onChange={handleChange} className={inputClass} aria-invalid={!!errors.mensagem} />
+        {errors.mensagem && <p role="alert" className="mt-1 text-xs text-red-700">{errors.mensagem}</p>}
       </div>
 
-      {status === "error" && (
-        <p role="alert" className="text-sm text-red-700 sm:col-span-2">
-          Não conseguimos enviar agora. Tente de novo ou chame a gente no WhatsApp.
-        </p>
+      {/* Armadilha para robôs: fora da tela, sem foco pelo teclado. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="empresa">Empresa</label>
+        <input id="empresa" name="empresa" tabIndex={-1} autoComplete="off" value={trap} onChange={(event) => setTrap(event.target.value)} />
+      </div>
+
+      {(status === "error" || status === "cooldown") && (
+        <div role="alert" className="flex flex-col gap-3 rounded-2xl bg-blush/50 p-4 text-sm text-midnight sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+          <span>
+            {status === "cooldown"
+              ? "Você acabou de enviar um pedido. Para mudar algo, fale com a gente pelo WhatsApp."
+              : "Não conseguimos enviar agora. Mande o mesmo pedido pelo WhatsApp:"}
+          </span>
+          <a href={buildWhatsAppUrl(lastMessage)} target="_blank" rel="noopener noreferrer" className="btn-primary shrink-0">
+            <FaWhatsapp /> Enviar pelo WhatsApp
+          </a>
+        </div>
       )}
 
       <div className="sm:col-span-2">
