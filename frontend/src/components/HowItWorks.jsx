@@ -10,7 +10,7 @@ const STEPS = [
 const HowItWorks = () => {
   const ref = useReveal({ stagger: 0.12 });
   return (
-    <section className="bg-midnight px-4 py-20 text-pearl sm:px-6" data-testid="how-it-works">
+    <section className="bg-brand px-4 py-20 text-pearl sm:px-6" data-testid="how-it-works">
       <div className="mx-auto max-w-6xl">
         <p className="eyebrow text-center text-champagne">Como funciona</p>
         <h2 className="mt-3 text-center font-display text-3xl font-medium sm:text-4xl">Do primeiro clique ao grande dia</h2>

@@ -21,7 +21,7 @@ const AboutPage = () => {
     <Layout>
       <Seo path="/sobre" />
 
-      <section className="bg-midnight px-4 py-24 text-center text-pearl sm:px-6">
+      <section className="bg-brand px-4 py-24 text-center text-pearl sm:px-6">
         <Monogram ring size={112} className="mx-auto text-pearl" />
         <p className="eyebrow mt-4 text-champagne">Desde {store.since}</p>
         <h1 className="mt-4 font-display text-5xl font-medium sm:text-6xl">

@@ -41,7 +41,7 @@ const CategoryPage = () => {
               aria-current={item.slug === category.slug ? "page" : undefined}
               className={`flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs transition-colors ${
                 item.slug === category.slug
-                  ? "border-midnight bg-midnight text-pearl"
+                  ? "border-brand bg-brand text-pearl"
                   : "border-line bg-surface text-midnight/70 hover:border-champagne"
               }`}
             >

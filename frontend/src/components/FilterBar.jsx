@@ -9,7 +9,7 @@ const Chip = ({ active, onClick, children, label }) => (
     onClick={onClick}
     className={`rounded-full border px-4 py-1.5 text-xs tracking-wide transition-colors ${
       active
-        ? "border-midnight bg-midnight text-pearl"
+        ? "border-brand bg-brand text-pearl"
         : "border-line bg-surface text-midnight/70 hover:border-champagne hover:text-midnight"
     }`}
   >

@@ -47,7 +47,7 @@ const ProductCard = ({ product }) => {
         <ProductImage product={product} />
 
         {product.twoInOne && (
-          <span className="absolute left-1/2 top-6 -translate-x-1/2 rounded-full bg-midnight/85 px-3 py-1 text-[0.6rem] font-medium uppercase tracking-[0.2em] text-champagne">
+          <span className="absolute left-1/2 top-6 -translate-x-1/2 rounded-full bg-brand/85 px-3 py-1 text-[0.6rem] font-medium uppercase tracking-[0.2em] text-champagne">
             2 em 1
           </span>
         )}

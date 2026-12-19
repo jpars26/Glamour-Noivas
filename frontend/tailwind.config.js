@@ -7,13 +7,19 @@ export default {
         // Paleta Glamour: pérola + azul-noite + champanhe.
         // (A Iara usa bone/ink/vinho com cantos retos — aqui é tudo mais
         // quente, com arcos e pílulas.)
-        pearl: "#FAF6F1",
+        // Cores da marca vêm de variáveis CSS (src/index.css), para poder
+        // trocar de paleta sem mexer nos componentes:
+        //   brand     = fundos escuros (faixa do topo, rodapé, botões)
+        //   midnight  = texto principal
+        //   champagne = dourado de destaque
+        pearl: "rgb(var(--c-pearl) / <alpha-value>)",
         surface: "#FFFFFF",
-        midnight: "#1F2235",
-        champagne: "#B8935A",
-        "champagne-dark": "#8F6E3C",
-        blush: "#EFD9D2",
-        line: "#E7DDD1",
+        brand: "rgb(var(--c-brand) / <alpha-value>)",
+        midnight: "rgb(var(--c-midnight) / <alpha-value>)",
+        champagne: "rgb(var(--c-champagne) / <alpha-value>)",
+        "champagne-dark": "rgb(var(--c-champagne-dark) / <alpha-value>)",
+        blush: "rgb(var(--c-blush) / <alpha-value>)",
+        line: "rgb(var(--c-line) / <alpha-value>)",
         // Tons por categoria — só em detalhes (barras, pontos, sublinhados).
         noivas: "#C8A97E",
         festa: "#7B3F61",

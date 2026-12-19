@@ -16,7 +16,7 @@ const Footer = () => {
   ].filter((social) => social.href);
 
   return (
-    <footer className="bg-midnight px-4 pb-28 pt-16 text-pearl sm:px-6 sm:pb-10">
+    <footer className="bg-brand px-4 pb-28 pt-16 text-pearl sm:px-6 sm:pb-10">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col items-center text-center">
           <Monogram ring size={76} className="mb-4 text-pearl" />

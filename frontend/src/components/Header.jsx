@@ -36,7 +36,7 @@ const Header = () => {
       }`}
     >
       {/* Faixa de categorias — atalho direto para cada "momento" */}
-      <div className="hidden bg-midnight text-pearl md:block">
+      <div className="hidden bg-brand text-pearl md:block">
         <div className="mx-auto flex max-w-6xl items-center justify-center gap-6 px-6 py-1.5">
           {categories.map((category) => (
             <Link
