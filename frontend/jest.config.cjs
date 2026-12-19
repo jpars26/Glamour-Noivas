@@ -3,7 +3,6 @@ module.exports = {
   moduleNameMapper: {
     "^gsap$": "<rootDir>/src/tests/__mocks__/gsap.js",
     "^gsap/ScrollTrigger$": "<rootDir>/src/tests/__mocks__/ScrollTrigger.js",
-    "^.+/config/firebase$": "<rootDir>/src/tests/__mocks__/firebase.js",
     "^.+\\.(jpg|jpeg|png|gif|webp|svg|mp4|mov|webm)$": "<rootDir>/src/tests/__mocks__/fileMock.js",
     "\\.(css|less|scss|sass)$": "identity-obj-proxy",
   },

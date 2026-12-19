@@ -13,7 +13,7 @@ Mesma base técnica do site da Iara Noivas (React + Vite + Tailwind + GSAP + Fir
 | Filtros por cor, modelo e código na URL (link filtrado compartilhável) | `hooks/useCatalogFilters.js` |
 | Favoritos + envio da lista pelo WhatsApp | `context/SelectionContext.jsx` |
 | Compartilhar peça (WhatsApp / link direto pelo código) | `components/ProductCard.jsx` |
-| Formulário salvo no Firestore | `components/ScheduleForm.jsx` |
+| Agendamento pelo WhatsApp (sem banco de dados) | `components/WhatsAppBooking.jsx` |
 | SEO por página com `react-helmet-async` | `components/Seo.jsx` |
 | Testes Jest + Testing Library | `frontend/src/tests/` |
 | Deploy automático no Firebase Hosting a cada push na `main` | `.github/workflows/deploy.yml` |
@@ -37,20 +37,20 @@ Mesma base técnica do site da Iara Noivas (React + Vite + Tailwind + GSAP + Fir
 - **Filtro por idade** em daminhas/pajens ("4 anos", "6 anos"…), no lugar do tamanho P/M/G. Ternos filtram pela numeração (44 a 56).
 - **Selo "2 em 1"** para vestidos de debutante com saia removível.
 - **Minha Seleção** agrupada por momento, com o botão "Agendar prova com estas peças".
-- **Agendamento de prova** com ocasião + data do evento (a Iara tem um contato genérico).
+- **Agendamento de prova pelo WhatsApp**: a cliente escolhe a ocasião e a data e a mensagem chega pronta (a Iara tem um contato genérico).
 - **FAQ por categoria** (cada momento com as suas dúvidas).
 
 **Melhorias técnicas em relação à Iara**
-- Configuração do Firebase em `frontend/.env.production` (pública por natureza; quem protege o banco são as regras em `firestore.rules`). Os agendamentos aparecem no Console do Firebase > Firestore > `agendamentos`.
-- O Firebase só é baixado quando alguém envia o formulário, e as páginas são carregadas sob demanda (o site fica bem mais leve).
+- Sem formulário nem banco de dados: nada para robôs lotarem. O Firestore fica fechado (`firestore.rules`).
+- As páginas são carregadas sob demanda (o site fica bem mais leve).
+- Cabeçalhos de segurança (Content-Security-Policy etc.) no `firebase.json`.
 - Os favoritos são **relidos** do navegador ao voltar ao site (na Iara eles eram salvos, mas não eram carregados de volta).
-- Regras do Firestore validam os campos do agendamento.
 - Todos os dados da loja (telefone, endereço, redes) num arquivo só: `src/config/store.js`.
 
 ## Mais ideias para diferenciar (próximos passos)
 1. **Guia dos 15 anos**: página com a troca de looks (entrada, valsa, balada) e a lista do que reservar.
 2. **Paleta do casamento**: a noiva escolhe 2–3 cores e o site filtra madrinhas e daminhas que combinam.
-3. **Contagem regressiva** para a data do evento salva no agendamento ("faltam 87 dias: hora da prova das crianças").
+3. **Contagem regressiva** para a data do evento informada no agendamento ("faltam 87 dias: hora da prova das crianças").
 4. **Pacotes** com preço fechado (ex.: noiva + 2 daminhas + 1 pajem).
 5. **Galeria "Glamour Real"** com fotos de clientes filtradas por momento.
 6. **Lookbook de debutante** em formato stories (vertical, deslizando).
@@ -74,8 +74,6 @@ npm test           # testes
 npm run build      # gera frontend/build
 ```
 
-Sem `.env.local`, o formulário de agendamento abre direto o WhatsApp. Para salvar no Firestore, copie `frontend/.env.example` para `frontend/.env.local` e preencha.
-
 ## Checklist para colocar no ar
 - [ ] Preencher `frontend/src/config/store.js` (WhatsApp, endereço, redes, ano de fundação) e o `index.html` (cidade e domínio no SEO).
 - [x] Criar o projeto no Firebase (`glamour-noivas`, Firestore em São Paulo) e o app web.
@@ -90,7 +88,7 @@ Sem `.env.local`, o formulário de agendamento abre direto o WhatsApp. Para salv
 
 ```
 frontend/src
-├── config/        store.js (dados da loja), firebase.js
+├── config/        store.js (dados da loja)
 ├── data/          categories.js (metadados + FAQ), catalog/*.js, colors.js, testimonials.js
 ├── context/       SelectionContext (Minha Seleção)
 ├── hooks/         useCatalogFilters, useReveal, useParallax

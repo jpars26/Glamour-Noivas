@@ -3,7 +3,7 @@ import { FaWhatsapp, FaPhone, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa"
 import { GENERAL_FAQ } from "../data/faq";
 import Layout from "../layout/Layout";
 import Seo from "../components/Seo";
-import ScheduleForm from "../components/ScheduleForm";
+import WhatsAppBooking from "../components/WhatsAppBooking";
 import Faq from "../components/Faq";
 import { SparkleDivider } from "../components/Sparkle";
 import store, { mapsSearchUrl, whatsappDisplay } from "../config/store";
@@ -34,7 +34,7 @@ const ContactPage = () => {
 
       <section className="mx-auto grid max-w-6xl gap-10 px-4 pb-16 sm:px-6 lg:grid-cols-5">
         <div className="lg:col-span-3">
-          <ScheduleForm defaultOccasion={occasion} />
+          <WhatsAppBooking defaultOccasion={occasion} />
         </div>
         <ul className="space-y-4 lg:col-span-2">
           {cards.map(({ Icon, title, text, href }) => (
