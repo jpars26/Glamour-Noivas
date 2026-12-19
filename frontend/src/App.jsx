@@ -4,6 +4,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { SelectionProvider } from "./context/SelectionContext";
 import RouteEffects from "./components/RouteEffects";
 import HomePage from "./pages/HomePage";
+import { MonogramLetters } from "./components/Monogram";
 const CollectionsPage = lazy(() => import("./pages/CollectionsPage"));
 const CategoryPage = lazy(() => import("./pages/CategoryPage"));
 const SelectionPage = lazy(() => import("./pages/SelectionPage"));
@@ -13,7 +14,13 @@ const ContactPage = lazy(() => import("./pages/ContactPage"));
 // Rotas em português (a Iara usa /home, /collections, /about...).
 export const AppRoutes = () => (
   <RouteEffects>
-    <Suspense fallback={<div className="min-h-screen bg-pearl" />}>
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-pearl">
+          <MonogramLetters className="w-16 animate-pulse text-champagne/60" />
+        </div>
+      }
+    >
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/colecoes" element={<CollectionsPage />} />

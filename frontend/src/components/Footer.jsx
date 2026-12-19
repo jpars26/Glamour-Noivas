@@ -4,6 +4,7 @@ import store, { mapsSearchUrl, whatsappDisplay } from "../config/store";
 import categories from "../data/categories";
 import { buildWhatsAppUrl, getDefaultMessage } from "../utils/whatsapp";
 import Logo from "./Logo";
+import Monogram from "./Monogram";
 import { SparkleDivider } from "./Sparkle";
 
 const Footer = () => {
@@ -18,6 +19,7 @@ const Footer = () => {
     <footer className="bg-midnight px-4 pb-28 pt-16 text-pearl sm:px-6 sm:pb-10">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col items-center text-center">
+          <Monogram ring size={76} className="mb-4 text-pearl" />
           <Logo light />
           <p className="mt-4 font-display text-xl italic text-pearl/80">{store.slogan}</p>
           <SparkleDivider className="mt-6" />

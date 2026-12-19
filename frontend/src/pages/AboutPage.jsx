@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import Layout from "../layout/Layout";
 import Seo from "../components/Seo";
-import { Sparkle, SparkleDivider } from "../components/Sparkle";
+import { SparkleDivider } from "../components/Sparkle";
+import Monogram from "../components/Monogram";
 import store from "../config/store";
 import { useReveal } from "../hooks/useReveal";
 
@@ -21,8 +22,9 @@ const AboutPage = () => {
       <Seo path="/sobre" />
 
       <section className="bg-midnight px-4 py-24 text-center text-pearl sm:px-6">
-        <Sparkle size={24} twinkle className="mx-auto text-champagne" />
-        <h1 className="mt-6 font-display text-5xl font-medium sm:text-6xl">
+        <Monogram ring size={112} className="mx-auto text-pearl" />
+        <p className="eyebrow mt-4 text-champagne">Desde {store.since}</p>
+        <h1 className="mt-4 font-display text-5xl font-medium sm:text-6xl">
           {years > 0 ? `${years} anos` : "Anos"} vestindo
           <br />
           <span className="italic text-champagne">momentos</span>

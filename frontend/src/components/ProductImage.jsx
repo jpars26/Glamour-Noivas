@@ -1,7 +1,7 @@
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import "react-lazy-load-image-component/src/effects/blur.css";
 import { getCategory } from "../data/categories";
-import { Sparkle } from "./Sparkle";
+import { MonogramLetters } from "./Monogram";
 
 // Foto em moldura de ARCO (assinatura visual). Sem foto, mostra uma
 // moldura "foto em breve" no tom da categoria — assim o site já pode ir
@@ -26,7 +26,7 @@ const ProductImage = ({ product, className = "", compact = false }) => {
           aria-label={`${product.name} — foto em breve`}
         >
           <span className={`h-1 w-10 rounded-full ${category?.tint ?? "bg-champagne"}`} />
-          <Sparkle size={compact ? 16 : 28} twinkle={!compact} />
+          <MonogramLetters className={`${compact ? "w-6" : "w-12"} text-champagne/80`} />
           {!compact && (
             <>
               <span className="font-display text-2xl italic text-midnight/80">{product.name}</span>

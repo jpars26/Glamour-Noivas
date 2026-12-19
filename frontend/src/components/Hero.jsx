@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import store from "../config/store";
 import { useParallax } from "../hooks/useParallax";
 import { Sparkle } from "./Sparkle";
+import Monogram from "./Monogram";
 
 // Hero tipográfico com colagem de arcos. Quando houver fotos reais, basta
 // passar `images` (3 imagens) — enquanto isso, os arcos usam os tons das
@@ -38,7 +39,10 @@ const Hero = ({ images = [] }) => {
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-24">
         <div className="text-center md:text-left">
-          <p className="eyebrow">{store.name}</p>
+          <div className="flex items-center justify-center gap-3 md:justify-start">
+            <Monogram ring size={46} className="text-midnight" />
+            <p className="eyebrow">{store.name} · desde {store.since}</p>
+          </div>
           <h1 className="mt-4 font-display text-5xl font-medium leading-[1.05] text-midnight sm:text-6xl">
             Do altar
             <br />

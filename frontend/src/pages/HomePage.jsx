@@ -5,7 +5,7 @@ import MomentPicker from "../components/MomentPicker";
 import HowItWorks from "../components/HowItWorks";
 import Testimonials from "../components/Testimonials";
 import ProductCard from "../components/ProductCard";
-import { SparkleDivider } from "../components/Sparkle";
+import { MonogramDivider } from "../components/Monogram";
 import store from "../config/store";
 import catalog from "../data/catalog";
 import { useReveal } from "../hooks/useReveal";
@@ -41,7 +41,7 @@ const HomePage = () => {
       <section className="mx-auto max-w-3xl px-4 pt-20 text-center sm:px-6">
         <p className="eyebrow">Desde {store.since}</p>
         <h2 className="section-title mt-3">Loja de noivas em {store.address.city}</h2>
-        <SparkleDivider className="mt-5" />
+        <MonogramDivider className="mt-5" />
         <p className="mt-6 text-base font-light leading-relaxed text-midnight/75">
           A {store.name} fica na {store.address.street}, em {store.address.city} ({store.address.state}),
           e atende noivas e famílias de todo o {store.region}. Aqui você encontra vestidos de noiva,
